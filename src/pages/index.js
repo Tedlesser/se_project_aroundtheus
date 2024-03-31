@@ -95,11 +95,15 @@ const addCardModal = new PopupWithForm({
   popupSelector: "#card-edit-modal",
   handleFormSubmit: (data) => {
     console.trace(data);
-    api.createCards(data).then((res) => {
-      cardSection.addItem(createCard(res));
-      Constants.cardEditForm.reset();
-      addFormValidator.resetValidation();
-    });
+    addCardModal.setLoading(true);
+    api
+      .createCards(data)
+      .then((res) => {
+        cardSection.addItem(createCard(res));
+        Constants.cardEditForm.reset();
+        addFormValidator.resetValidation();
+      })
+      .finally(() => addCardModal.setLoading(false));
   },
 });
 
@@ -170,18 +174,12 @@ function createCard({ name, link, isLiked, _id }) {
 /*                             Functions                            */
 /*------------------------------------------------------------------*/
 
-// function openEditProfileModal() {
-//   addCardModal.setLoading(true);
-//   api
-//     .updateProfileInfo({title, description})
-//     .then((res) => {
-//       profileEditModal.open();
-//       const currentUserInfo = profileUserInfo.getUserInfo();
-//       Constants.profileTitleInput.value = currentUserInfo.name;
-//       Constants.profileDescriptionInput.value = currentUserInfo.description;
-//     })
-//     .finally(() => addCardModal.setLoading(false));
-// }
+function openEditProfileModal() {
+  profileEditModal.open();
+  const currentUserInfo = profileUserInfo.getUserInfo();
+  Constants.profileTitleInput.value = currentUserInfo.name;
+  Constants.profileDescriptionInput.value = currentUserInfo.description;
+}
 
 function openEditCardModal() {
   addCardModal.open();
@@ -203,7 +201,7 @@ function handleProfileEditSubmit({ title, description }) {
       profileUserInfo.setUserInfo({ title, description });
       profileEditModal.close();
     })
-    .finally(() => editAvatarModal.setLoading(false));
+    .finally(() => profileEditModal.setLoading(false));
 }
 
 function likeCard(card) {
@@ -266,7 +264,7 @@ const handleImageClick = ({ name, link }) => {
 /*                          Event Listeners                          */
 /*------------------------------------------------------------------*/
 
-Constants.profileEditBtn.addEventListener("click", handleProfileEditSubmit);
+Constants.profileEditBtn.addEventListener("click", openEditProfileModal);
 
 Constants.cardAddBtn.addEventListener("click", openEditCardModal);
 
