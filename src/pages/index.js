@@ -170,18 +170,18 @@ function createCard({ name, link, isLiked, _id }) {
 /*                             Functions                            */
 /*------------------------------------------------------------------*/
 
-function openEditProfileModal() {
-  addCardModal.setLoading(true);
-  api
-    .updateProfileInfo()
-    .then((res) => {
-      profileEditModal.open();
-      const currentUserInfo = profileUserInfo.getUserInfo();
-      Constants.profileTitleInput.value = currentUserInfo.name;
-      Constants.profileDescriptionInput.value = currentUserInfo.description;
-    })
-    .finally(() => addCardModal.setLoading(false));
-}
+// function openEditProfileModal() {
+//   addCardModal.setLoading(true);
+//   api
+//     .updateProfileInfo({title, description})
+//     .then((res) => {
+//       profileEditModal.open();
+//       const currentUserInfo = profileUserInfo.getUserInfo();
+//       Constants.profileTitleInput.value = currentUserInfo.name;
+//       Constants.profileDescriptionInput.value = currentUserInfo.description;
+//     })
+//     .finally(() => addCardModal.setLoading(false));
+// }
 
 function openEditCardModal() {
   addCardModal.open();
@@ -266,7 +266,7 @@ const handleImageClick = ({ name, link }) => {
 /*                          Event Listeners                          */
 /*------------------------------------------------------------------*/
 
-Constants.profileEditBtn.addEventListener("click", openEditProfileModal);
+Constants.profileEditBtn.addEventListener("click", handleProfileEditSubmit);
 
 Constants.cardAddBtn.addEventListener("click", openEditCardModal);
 

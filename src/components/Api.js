@@ -59,13 +59,13 @@ export default class Api {
     }).then(this._checkServerResponse);
   }
 
-  updateProfileInfo(data) {
+  updateProfileInfo({title, description}) {
     return fetch(`${this._baseUrl}/users/me`, {
       method: "PATCH",
       headers: this._headers,
       body: JSON.stringify({
-        name: "jacques costeau",
-        about: "adventurer",
+        name: title,
+        about: description,
       }),
     }).then(this._checkServerResponse);
   }
