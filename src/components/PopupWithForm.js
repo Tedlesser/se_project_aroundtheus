@@ -7,6 +7,7 @@ export default class PopupWithForm extends Popup {
     this._handleFormSubmit = handleFormSubmit;
     this._inputList = this._popupElement.querySelectorAll(".modal__input");
     this._submitButton = this._popupForm.querySelector(".modal__button");
+    
   }
 
   _getInputValues() {

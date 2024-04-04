@@ -14,7 +14,6 @@ export default class PopupWithConfirm extends Popup {
     this._formPopup.addEventListener("submit", (evt) => {
       evt.preventDefault();
       this._handleFormSubmit();
-      this.close();
     });
   }
 

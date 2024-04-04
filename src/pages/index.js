@@ -31,8 +31,6 @@ const profileUserInfo = new UserInfo({
   avatarSelector: ".profile__image",
 });
 
-profileUserInfo.getUserInfo();
-
 /*------------------------------------------------------------------*/
 /*                          USER INFO                               */
 /*------------------------------------------------------------------*/
@@ -100,8 +98,12 @@ const addCardModal = new PopupWithForm({
       .createCards(data)
       .then((res) => {
         cardSection.addItem(createCard(res));
-        Constants.cardEditForm.reset();
-        addFormValidator.resetValidation();
+        addCardModal.reset();
+        addFormValidator.resetValidation()
+        addCardModal.close();
+      })
+      .catch((err) => {
+        console.error(err);
       })
       .finally(() => addCardModal.setLoading(false));
   },
@@ -139,7 +141,7 @@ api
   });
 
 api
-  .getUserInfo(profileUserInfo._name, profileUserInfo._description)
+  .getUserInfo()
   .then((res) => {
     profileUserInfo.setUserInfo({
       title: res.name,
@@ -195,20 +197,21 @@ function openProfileImageModal() {
 
 function handleProfileEditSubmit({ title, description }) {
   profileEditModal.setLoading(true);
-  api
-    .updateProfileInfo({ title, description })
-    .then((res) => {
-      profileUserInfo.setUserInfo({ title, description });
-      profileEditModal.close();
-    })
-    .finally(() => profileEditModal.setLoading(false));
+  api.updateProfileInfo({ title, description }).then((res) => {
+    profileUserInfo.setUserInfo({ title, description });
+    profileEditModal.setLoading(false);
+    profileEditModal.close();
+  })
+  .catch((err) => {
+      console.log(err);
+  });
 }
 
 function likeCard(card) {
   api
     .likeCard(card.getId())
     .then(() => {
-      card._handleLikeIcon();
+      card.handleLikeIcon();
     })
     .catch((err) => {
       console.log(err);
@@ -219,7 +222,7 @@ function removeLikeCard(card) {
   api
     .removeLikeCard(card.getId())
     .then(() => {
-      card._handleLikeIcon();
+      card.handleLikeIcon();
     })
     .catch((err) => {
       console.log(err);
@@ -233,7 +236,7 @@ function handleDeleteClick(card) {
     api
       .deleteCard(card.getId())
       .then(() => {
-        card._handleDeleteCard();
+        card.handleDeleteCard();
       })
       .catch((err) => {
         console.error(err);

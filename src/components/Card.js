@@ -30,8 +30,7 @@ export default class Card {
       this._handleImageClick({ name: this._name, link: this._link });
     });
 
-    this._cardEl
-      .querySelector(".card__like-button")
+    this._likeButton
       .addEventListener("click", () => {
         if (this._isLiked) {
           this._removeLikeCard(this);
@@ -47,7 +46,7 @@ export default class Card {
       });
   }
 
-  _handleLikeIcon(isLiked) {
+  handleLikeIcon(isLiked) {
     this._isLiked = !this._isLiked;
     this.renderLikeCard();
   }
@@ -58,7 +57,7 @@ export default class Card {
       : this._likeButton.classList.remove("card__like-button_active");
   }
 
-  _handleDeleteCard() {
+  handleDeleteCard() {
     // Remove semicolon here
     this._cardEl.remove();
     this._cardEl = null;

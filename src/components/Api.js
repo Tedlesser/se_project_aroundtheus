@@ -1,8 +1,7 @@
-import Card from "./Card";
-
 export default class Api {
   constructor({ baseUrl, headers }) {
-    (this._baseUrl = baseUrl), (this._headers = headers);
+    this._baseUrl = baseUrl;
+    this._headers = headers;
   }
 
   _checkServerResponse(res) {
