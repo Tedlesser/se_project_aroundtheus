@@ -19,9 +19,9 @@ export default class PopupWithConfirm extends Popup {
 
   setLoading(loading) {
     if (loading) {
-      this._submitButton.textContent = "Saving...";
+      this._submitBtn.textContent = "Delete...";
     } else {
-      this._submitButton.textContent = "Save";
+      this._submitBtn.textContent = "Yes";
     }
   }
 

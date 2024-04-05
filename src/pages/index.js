@@ -235,6 +235,7 @@ function handleDeleteClick(card) {
   // open the delete card popup
   deleteCardModal.open();
   deleteCardModal.setSubmitCallback(() => {
+    deleteCardModal.setLoading(true);
     api
       .deleteCard(card.getId())
       .then(() => {
@@ -243,7 +244,8 @@ function handleDeleteClick(card) {
       })
       .catch((err) => {
         console.error(err);
-      });
+      })
+      .finally(() => deleteCardModal.setLoading(false));
   });
 }
 
