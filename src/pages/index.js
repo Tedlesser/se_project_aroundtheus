@@ -99,7 +99,7 @@ const addCardModal = new PopupWithForm({
       .then((res) => {
         cardSection.addItem(createCard(res));
         addCardModal.reset();
-        addFormValidator.resetValidation()
+        addFormValidator.resetValidation();
         addCardModal.close();
       })
       .catch((err) => {
@@ -197,14 +197,16 @@ function openProfileImageModal() {
 
 function handleProfileEditSubmit({ title, description }) {
   profileEditModal.setLoading(true);
-  api.updateProfileInfo({ title, description }).then((res) => {
-    profileUserInfo.setUserInfo({ title, description });
-    profileEditModal.setLoading(false);
-    profileEditModal.close();
-  })
-  .catch((err) => {
+  api
+    .updateProfileInfo({ title, description })
+    .then((res) => {
+      profileUserInfo.setUserInfo({ title, description });
+      profileEditModal.close();
+    })
+    .catch((err) => {
       console.log(err);
-  });
+    })
+    .finally(() => profileEditModal.setLoading(false));
 }
 
 function likeCard(card) {
@@ -237,11 +239,11 @@ function handleDeleteClick(card) {
       .deleteCard(card.getId())
       .then(() => {
         card.handleDeleteCard();
+        deleteCardModal.close();
       })
       .catch((err) => {
         console.error(err);
       });
-    deleteCardModal.close();
   });
 }
 
